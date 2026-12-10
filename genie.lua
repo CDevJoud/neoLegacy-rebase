@@ -11,7 +11,7 @@ solution "3makJoud"
 			"lib/bx/include/"
 		}
 
-		links { "bx" }
+		links { "bx", "bimg", "bimg_encode" }
 
 		files { "neo/**.cpp", "neo/**.hpp" }
 
@@ -25,6 +25,7 @@ solution "3makJoud"
 			targetdir "bin/Debug/x64"
 			objdir "build/obj/Debug/x64"
 			flags { "Cpp20", "Symbols" }
+			libdirs { "bin/Debug/x64/" }
 
 		configuration "Release"
 			targetdir "bin/Release/x64"
@@ -32,59 +33,10 @@ solution "3makJoud"
 			flags { "Cpp20", "Symbols" }
 			libdirs { "bin/Release/x64/" }
 
-	project "bx"
-		kind "StaticLib"
-		language "C++"
+	group "libs"
+	dofile "bx.lua"
+	dofile "bimg.lua"
+	dofile "bimg_encode.lua"
 
-		includedirs {
-			"lib/bx/include",
-			"lib/bx/3rdparty"
-		}
-
-		files {
-			"lib/bx/include/**.h",
-			"lib/bx/include/**.inl",
-			"lib/bx/src/**.cpp",
-			"lib/bx/scripts/**.natvis"
-		}
-
-		configuration { "osx* or ios*" }
-			buildoptions {
-				"-funwind-tables",
-			}
-
-		configuration {}
-
-		configuration { "not vs*" }
-			buildoptions {
-				"-Wpedantic",
-			}
-
-		configuration { "vs*" }
-			buildoptions { "/Zc:__cplusplus", "/Zc:preprocessor" }
-			includedirs {"lib/bx/include/compat/msvc/"}
-
-		configuration { "linux-*" }
-			buildoptions {
-				"-fPIC",
-			}
-
-		configuration {}
-
-		configuration { "Debug" }
-			defines {
-				"BX_CONFIG_DEBUG=1",
-			}
-			targetdir "bin/Debug/x64"
-			objdir "build/obj/Debug/x64"
-			flags { "Cpp20", "Symbols" }
-
-		configuration { "Release" }
-			defines {
-				"BX_CONFIG_DEBUG=0",
-			}
-			targetdir "bin/Release/x64"
-			objdir "build/obj/Release/x64"
-			flags { "Cpp20", "Symbols" }
-
-		configuration {}
+	group "tools"
+	dofile "bin2c.lua"
