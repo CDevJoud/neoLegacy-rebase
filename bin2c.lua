@@ -42,7 +42,7 @@ project "bin2c"
 		targetdir "bin/Debug/x64"
 		objdir "build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Release/x64/" }
+		libdirs { "bin/Debug/x64/" }
 		defines { "BX_CONFIG_DEBUG=1" }
 
 	configuration "Release"

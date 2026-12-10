@@ -11,7 +11,7 @@ solution "3makJoud"
 			"lib/bx/include/"
 		}
 
-		links { "bx", "bimg", "bimg_encode" }
+		links { "bx", "bimg", "bimg_encode", "bimg_decode", "bgfx" }
 
 		files { "neo/**.cpp", "neo/**.hpp" }
 
@@ -37,6 +37,10 @@ solution "3makJoud"
 	dofile "bx.lua"
 	dofile "bimg.lua"
 	dofile "bimg_encode.lua"
+	dofile "bimg_decode.lua"
+	dofile "bgfx.lua"
 
 	group "tools"
 	dofile "bin2c.lua"
+	dofile "shaderc.lua"
+	--dofile "meta.lua"
