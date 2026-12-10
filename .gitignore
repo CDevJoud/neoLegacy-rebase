@@ -1,0 +1,5 @@
+.vs
+build
+*.exe
+*.pdb
+bin
