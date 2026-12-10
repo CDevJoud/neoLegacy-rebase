@@ -67,7 +67,7 @@ project "bimg_decode"
 		includedirs {
 			path.join(BIMG_DIR, "3rdparty/dav1d/include/compat/msvc"),
 		}
-
+		
 	configuration { "gmake or xcode*" }
 		buildoptions_c {
 			"-std=c11",
