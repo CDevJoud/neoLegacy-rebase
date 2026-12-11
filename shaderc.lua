@@ -582,7 +582,8 @@ project "shaderc"
 		"spirv-cross",
 		"tint-api",
 		"tint-lang",
-		"tint-core"
+		"tint-core",
+		"bx" 
 	}
 
 	files {

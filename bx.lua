@@ -7,6 +7,10 @@ project "bx"
 		"lib/bx/3rdparty"
 	}
 
+	excludes {
+		"lib/bx/src/amalgamated.**",
+	}
+
 	files {
 		"lib/bx/include/**.h",
 		"lib/bx/include/**.inl",
@@ -42,7 +46,7 @@ project "bx"
 			"BX_CONFIG_DEBUG=1",
 		}
 		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		objdir "build/obj/Debug/x64/bx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
@@ -50,7 +54,7 @@ project "bx"
 			"BX_CONFIG_DEBUG=0",
 		}
 		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		objdir "build/obj/Release/x64/bx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration {}

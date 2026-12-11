@@ -46,7 +46,7 @@ project "bimg"
 			"BX_CONFIG_DEBUG=1",
 		}
 		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		objdir "build/obj/Debug/x64/bimg"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
@@ -54,7 +54,7 @@ project "bimg"
 			"BX_CONFIG_DEBUG=0",
 		}
 		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		objdir "build/obj/Release/x64/bimg"
 		flags { "Cpp20", "Symbols" }
 
 	configuration {}

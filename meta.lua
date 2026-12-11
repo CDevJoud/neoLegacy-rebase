@@ -1,5 +1,3 @@
---- linking errors, this project will be visited later
-
 project "meta"
 	kind "ConsoleApp"
 
@@ -22,7 +20,9 @@ project "meta"
 	}
 
 	links {
-		"bx"
+		"bx",
+		"bimg",
+		"bimg_decode"
 	}
 
 	configuration { "vs*" }
@@ -30,7 +30,6 @@ project "meta"
 		links {
 			"psapi",
 		}
-		linkoptions { "/VERBOSE:LIB" }
 
 	configuration "Debug"
 		targetdir "bin/Debug/x64"
