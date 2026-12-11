@@ -582,8 +582,7 @@ project "shaderc"
 		"spirv-cross",
 		"tint-api",
 		"tint-lang",
-		"tint-core",
-		"bx"
+		"tint-core"
 	}
 
 	files {
@@ -630,6 +629,7 @@ project "shaderc"
 		targetdir "bin/Debug/x64"
 		objdir "build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
+		libdirs { "bin/Debug/x64/" }
 
 	configuration { "Release" }
 		defines {
@@ -638,5 +638,6 @@ project "shaderc"
 		targetdir "bin/Release/x64"
 		objdir "build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
+		libdirs { "bin/Release/x64/" }
 
 group "tools"
