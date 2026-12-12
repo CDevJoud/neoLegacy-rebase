@@ -24,12 +24,12 @@ namespace neo::io {
 	struct TerminalLogger {
 		TerminalLogger() {
 #ifdef _WIN32
-			hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+			hConsole = GetStdHandle(STD_ERROR_HANDLE);
 
 			if (hConsole == INVALID_HANDLE_VALUE) {
 				AllocConsole();
 
-				hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+				hConsole = GetStdHandle(STD_ERROR_HANDLE);
 
 				//2nd attempt to get a handle to std out
 				if (hConsole == INVALID_HANDLE_VALUE) {
@@ -87,9 +87,10 @@ namespace neo::io {
 					WriteConsoleA(hConsole, func.c_str(), func.length(), &w, 0);
 				}
 
+				SetConsoleTextAttribute(hConsole, 0x07);
+
 				WriteConsoleA(hConsole, "\n", 1, &w, 0);
 
-				SetConsoleTextAttribute(hConsole, 0x07);
 #else
 				auto fmtTime = getFormatedTime();
 				auto fmtSeverity = getFormatedSeverity(log.severity);
