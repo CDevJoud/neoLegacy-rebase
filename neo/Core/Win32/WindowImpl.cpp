@@ -5,9 +5,19 @@
 #include <Core/IWindow.hpp>
 #include <QEventChannels.hpp>
 
+#include <bit>
+
 extern neo::QEventChannels qc;
 
 #undef ERROR
+
+namespace neo::core {
+	//Forwarded from RenderContext
+	struct ViewContext {
+		uint16_t id;
+		const char* name;
+	};
+}
 
 namespace neo::core::priv_backend {
 
@@ -92,12 +102,15 @@ namespace neo::core::priv_backend {
 			hWnd = CreateWindowW( 
 				instance.lpszWindowClass,
 				(PWCHAR)title.c_str(),
-				WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+				WS_OVERLAPPEDWINDOW,
 				left, top, width, height,
 				nullptr, nullptr, GetModuleHandleW(nullptr), this
 			);
 
 			if (hWnd != NULL) {
+
+				qc.qBus.post(event::window::Create(this));
+
 				DEV_BROADCAST_DEVICEINTERFACE devInterface = { sizeof(DEV_BROADCAST_DEVICEINTERFACE), DBT_DEVTYP_DEVICEINTERFACE, 0, GUID_DEVINTERFACE_HID,{ 0 } };
 				RegisterDeviceNotificationW(hWnd, &devInterface, DEVICE_NOTIFY_WINDOW_HANDLE);
 
@@ -146,6 +159,10 @@ namespace neo::core::priv_backend {
 			SetWindowTextW(hWnd, (PWCHAR)title.c_str());
 		};
 
+		virtual void setVisibile(bool value) const override {
+			ShowWindow(hWnd, value ? SW_SHOW : SW_HIDE);
+		}
+
 		virtual std::u16string getTitle() const {
 			WCHAR buf[MAX_PATH]{};
 			GetWindowTextW(hWnd, buf, MAX_PATH);
@@ -175,6 +192,23 @@ namespace neo::core::priv_backend {
 			}
 		}
 
+		virtual void setPrivateData(const PrivateData::UUID& uuid, const uintptr_t& data) override {
+			switch (uuid)
+			{
+			default: break;
+			case PrivateData::UUID::NEO_CORE_VIEW_CONTEXT: viewCtx = std::bit_cast<ViewContext*, uintptr_t>(data); break;
+			}
+		}
+
+		virtual void getPrivateData(const PrivateData::UUID& uuid, uintptr_t& data) const override {
+			switch (uuid)
+			{
+			default: break;
+
+			case PrivateData::UUID::NEO_CORE_VIEW_CONTEXT: data = std::bit_cast<uintptr_t, ViewContext*>(viewCtx); break;
+			}
+		}
+
 		void processEvent(UINT nMsg, WPARAM wParam, LPARAM lParam) {
 			if (hWnd == NULL) {
 				return;
@@ -194,11 +228,14 @@ namespace neo::core::priv_backend {
 				break;
 
 			case WM_SIZE:
-				if (wParam != SIZE_MINIMIZED && !bResizing && (lastSize.x != getSize().x && lastSize.y != getSize().y)) {
-					lastSize = getSize();
+			{
+				auto _s = getSize();
+				if (wParam != SIZE_MINIMIZED && !bResizing && (lastSize.x != _s.x && lastSize.y != _s.y)) {
+					lastSize = _s;
 
 					qc.qBus.post(event::window::Resize(this, lastSize.x, lastSize.y));
 				}
+			}
 				break;
 
 			case WM_ENTERSIZEMOVE:
@@ -213,11 +250,9 @@ namespace neo::core::priv_backend {
 
 				auto _s = getSize();
 
-				if (lastSize.x != getSize().x && lastSize.y != getSize().y) {
-
-					lastSize = getSize();
-
-					qc.qBus.post(event::window::Resize(this, lastSize.x, lastSize.y));
+				if (lastSize.x != _s.x || lastSize.y != _s.y) {
+					lastSize = _s;
+					qc.qBus.post(event::window::Resize(this, _s.x, _s.y));
 				}
 			}
 			}
@@ -227,6 +262,7 @@ namespace neo::core::priv_backend {
 		bool bIsOpen = false;
 		Vec2u lastSize;
 		HWND hWnd;
+		ViewContext* viewCtx;
 	};
 
 	LRESULT CALLBACK WndProc(
