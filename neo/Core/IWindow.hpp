@@ -1,7 +1,8 @@
 #pragma once
 #include <memory>
-
 #include <string>
+
+#include <Core/PrivateData.hpp>
 
 namespace neo::core {
 
@@ -11,7 +12,7 @@ namespace neo::core {
 		uint32_t x = 0, y = 0;
 	};
 
-	class IWindow {
+	class IWindow : public PrivateData {
 	public:
 
 		static std::unique_ptr<IWindow> createInstance(Vec2u size, const std::u16string& title);
@@ -29,6 +30,8 @@ namespace neo::core {
 		virtual void setSize(const Vec2u& size) const = 0;
 
 		virtual void setTitle(const std::u16string& title) const = 0;
+
+		virtual void setVisibile(bool value) const = 0;
 
 		virtual std::u16string getTitle() const = 0;
 
