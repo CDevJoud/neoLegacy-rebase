@@ -51,7 +51,10 @@ public:
 		type = bgfx::RendererType::Agc;
 
 		std::string renderer = cmdLine.findOption('\0', "renderer");
+		
+		bIsHeadless = cmdLine.hasArg("headless");
 
+		
 		if (renderer == "d3d12") {
 			type = bgfx::RendererType::Direct3D12;
 		} else if (renderer == "d3d11") {
@@ -69,9 +72,10 @@ public:
 		registerConsumers();
 
 		NEO_INFO("Running NeoLegacy-rebase. version: unknown", "");
-		NEO_DEBUG("Creating a window with dimension: {}x{}", 1280, 720);
+		NEO_DEBUG("Creating a window with dimension: {}x{}", 1920, 1080);
 
-		windows.push_back(IWindow::createInstance(Vec2u(1280, 720), u"Minecraft: NeoLegacy"));	
+		windows.push_back(IWindow::createInstance(Vec2u(1920, 1080), u"Minecraft: NeoLegacy"));	
+		//windows.push_back(IWindow::createInstance(Vec2u(1920, 1080), u"Minecraft: NeoLegacy"));	
 		
 	}
 
@@ -146,7 +150,6 @@ public:
 
 		int64_t lastTime = bx::getHPCounter();
 
-		bgfx::setDebug(BGFX_DEBUG_TEXT);
 		while (!windows.empty()) {
 			
 			int64_t now = bx::getHPCounter();
@@ -190,6 +193,7 @@ public:
 
 			rot.x += 5.0f * dt;
 			rot.y += 5.0f * dt;
+			rot.z += 2.0f * dt;
 
 			bgfx::setTransform(transform);
 
@@ -197,10 +201,11 @@ public:
 
 			bgfx::submit(0, program);
 
-			bgfx::dbgTextPrintf(0, 0, 0x0F, "FPS: %f", 1.0f / dt);
+			bgfx::FrameBufferHandle fbh;
+			fbh.idx = 0;
 
 			if (bIsRenderCtxInit) {
-				renderCtx->endFrame();
+				renderCtx->endFrame(dt);
 			}
 
 			lastTime = now;
@@ -242,23 +247,23 @@ private:
 
 		qc.qBus.subscribe<Create>([this](const Create& e) {
 			if (e.window) {
-				// if there hasnt been any window registered in the RenderContext
-				// this means RenderContext didnt get initalized
-				if (renderCtx->isNoWindowRegistered()) {
-					if (renderCtx->init(e.window, type)) {
-						bIsRenderCtxInit = true;
-						bgfx::setDebug(BGFX_DEBUG_STATS);
-					}
-				}
-				else {
-					if (bIsRenderCtxInit) {
-						renderCtx->registerWindow(e.window, "scene_" + u16Tou8(e.window->getTitle()));
-					}
-				}
-				e.window->setVisibile(true);
+				//// if there hasnt been any window registered in the RenderContext
+				//// this means RenderContext didnt get initalized
+				//if (renderCtx->isNoWindowRegistered()) {
+				//	if (renderCtx->init(e.window, type)) {
+				//		bIsRenderCtxInit = true;
+				//		bgfx::setDebug(BGFX_DEBUG_STATS);
+				//	}
+				//}
+				//else {
+				//	if (bIsRenderCtxInit) {
+				//		renderCtx->registerWindow(e.window, "scene_" + u16Tou8(e.window->getTitle()));
+				//	}
+				//}
+				//e.window->setVisibile(true);
 
-				/*if (!bIsRenderCtxInit) {
-					if (!renderCtx->init(e.window, type)) {
+				if (!bIsRenderCtxInit) {
+					if (!renderCtx->init(bIsHeadless ? nullptr : e.window, type, true)) {
 						auto it = std::find_if(windows.begin(), windows.end(), [&e](const std::unique_ptr<IWindow>& window) {
 							return e.window == window.get();
 							});
@@ -270,8 +275,8 @@ private:
 					bIsRenderCtxInit = true;
 				}
 
-				renderCtx->registerWindow(e.window, "scene_" + u16Tou8(e.window->getTitle()));
-				e.window->setVisibile(true);*/
+				renderCtx->registerWindow(e.window, "scene_" + u16Tou8(e.window->getTitle()), true);
+				e.window->setVisibile(true);
 			}
 			});
 
@@ -291,6 +296,7 @@ private:
 	bgfx::RendererType::Enum type;
 	bool bIsRenderCtxInit;
 	int width, height;
+	bool bIsHeadless;
 };
 
 int main(int argv, char** argc) {
