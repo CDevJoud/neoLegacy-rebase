@@ -112,7 +112,7 @@ namespace neo::core {
 
 	}
 
-	bool RenderContext::init(IWindow* mainWindow, bgfx::RendererType::Enum type) {
+	bool RenderContext::init(IWindow* mainWindow, bgfx::RendererType::Enum type, bool debug) {
 
 		bgfxCB = new BgfxCallBack();
 
@@ -125,9 +125,10 @@ namespace neo::core {
 			init.platformData.type = bgfx::NativeWindowHandleType::Default;
 			init.swapChain.width = 0;
 			init.swapChain.height = 0;
+			init.callback = bgfxCB;
 			init.reset = BGFX_RESET_NONE;
 
-			bgfx::renderFrame();
+			//bgfx::renderFrame();
 
 			if (!bgfx::init(init)) {
 				NEO_FATAL("Could not init bgfx RenderContext for: {}", bgfx::getRendererName(type));
@@ -143,7 +144,7 @@ namespace neo::core {
 
 			bgfx::Init init{};
 			init.type = type;
-			init.vendorId = BGFX_PCI_ID_INTEL;
+			init.vendorId = BGFX_PCI_ID_NVIDIA;
 			init.swapChain.nwh = mainWindow->getSystemHandle();
 			init.platformData.type = bgfx::NativeWindowHandleType::Default;
 			init.swapChain.width = mainWindow->getSize().x;
@@ -162,8 +163,6 @@ namespace neo::core {
 			data.width = mainWindow->getSize().x;
 			data.height = mainWindow->getSize().y;
 			data.bIsMain = true;
-
-			
 
 			bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030FF);
 			bgfx::setViewRect(0, 0, 0, data.width, data.height);
@@ -184,6 +183,9 @@ namespace neo::core {
 			windows[key] = data;
 			mainWindow->setPrivateData(PrivateData::UUID::NEO_CORE_VIEW_CONTEXT, key);
 
+			if (debug) {
+				bgfx::setDebug(BGFX_DEBUG_STATS);
+			}
 		}
 
 		return true;
@@ -203,7 +205,6 @@ namespace neo::core {
 	}
 	void RenderContext::beginFrame() {
 		for (auto& [viewId, win] : windows) {
-
 			auto vc = bx::bitCast<ViewContext*>(viewId);
 
 			bgfx::setViewRect(vc->id, 0, 0, win.width, win.height);
@@ -214,21 +215,31 @@ namespace neo::core {
 			bgfx::touch(vc->id);
 		}
 	}
-	void RenderContext::endFrame()
+	void RenderContext::endFrame(float dt)
 	{
+		bgfx::dbgTextClear();
+		
+		bgfx::dbgTextPrintf(0, 0, 0x0F, "FPS: %f", 1/dt);
+
 		bgfx::frame();
 	}
-	uintptr_t RenderContext::registerWindow(IWindow* window, const std::string& name) {
+	uintptr_t RenderContext::registerWindow(IWindow* window, const std::string& name, bool debug) {
 
 		auto it = std::find_if(windows.begin(), windows.end(), [window](const std::pair<bgfx::ViewId, RenderContext::WindowData>& pair) {
 			return pair.second.nwh != window->getSystemHandle();
 			});
 
 		if (it == windows.end() && !windows.empty()) {
-			return it->first;
+			return 0;
 		}
 
-		bgfx::ViewId viewId = nextViewId++;
+		bgfx::ViewId viewId = 0xFFFF;
+		if (windows.empty()) {
+			viewId = 0;
+		}
+		else {
+			viewId = nextViewId++;
+		}
 
 		WindowData data{};
 		data.nwh	 = window->getSystemHandle();
@@ -241,6 +252,11 @@ namespace neo::core {
 		sc.height	 = data.height;
 		sc.nwh		 = data.nwh;
 
+		if (viewId == 0xFFFF) {
+			NEO_ERROR("Internal Engine Error, could not instantiate a viewId!", "");
+			return 0;
+		}
+
 		data.fbh = bgfx::createFrameBuffer(sc);
 
 		if (!bgfx::isValid(data.fbh)) {
@@ -249,10 +265,23 @@ namespace neo::core {
 		}
 
 		bgfx::setViewFrameBuffer(viewId, data.fbh);
-		bgfx::setViewClear(viewId, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xFF0000FF);
-		bgfx::setViewRect(viewId, 0, 0, 0, 0);
+		bgfx::setViewClear(viewId, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030FF);
+		bgfx::setViewRect(viewId, 0, 0, window->getSize().x, window->getSize().y);
 		bgfx::setViewName(viewId, name.c_str(), name.length());
 
+		if (!windows.empty()) {
+			if (!windows.begin()->second.bIsMain) {
+				if (debug) {
+					bgfx::setDebug(BGFX_DEBUG_TEXT, data.fbh);
+				}
+			}
+			else {
+				
+			}
+		}
+		if (debug) {
+			bgfx::setDebug(BGFX_DEBUG_TEXT, data.fbh);
+		}
 		auto vc = (ViewContext*)bx::alloc(&registeries, sizeof(ViewContext));
 
 		vc->id = viewId;
@@ -269,7 +298,7 @@ namespace neo::core {
 			key
 		);
 
-		return viewId;
+		return key;
 	}
 	void RenderContext::unregisterWindow(const uintptr_t& viewId) {
 		auto it = windows.find(viewId);
@@ -294,7 +323,7 @@ namespace neo::core {
 			bgfx::SwapChain sc;
 			sc.width = width;
 			sc.height = height;
-			bgfx::reset(BGFX_RESET_NONE | BGFX_RESET_MSAA_MASK | BGFX_RESET_MSAA_X16, &sc);
+			bgfx::reset(BGFX_RESET_NONE, &sc);
 			bgfx::setViewRect(0, 0, 0, width, height);
 			return;
 		}

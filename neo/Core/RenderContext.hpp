@@ -20,13 +20,13 @@ namespace neo::core {
 		RenderContext();
 		~RenderContext();
 
-		bool init(IWindow* mainWindow, bgfx::RendererType::Enum type);
+		bool init(IWindow* mainWindow, bgfx::RendererType::Enum type, bool debug = false);
 		void shutdown();
 
 		void beginFrame();
-		void endFrame();
+		void endFrame(float dt);
 
-		uintptr_t registerWindow(IWindow* window, const std::string& viewName);
+		uintptr_t registerWindow(IWindow* window, const std::string& viewName, bool debug = false);
 		void unregisterWindow(const uintptr_t& key);
 
 		void resize(const uintptr_t& key, uint32_t width, uint32_t height);
