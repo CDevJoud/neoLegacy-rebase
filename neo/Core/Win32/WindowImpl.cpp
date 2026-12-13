@@ -192,21 +192,24 @@ namespace neo::core::priv_backend {
 			}
 		}
 
-		virtual void setPrivateData(const PrivateData::UUID& uuid, const uintptr_t& data) override {
+		virtual bool setPrivateData(const PrivateData::UUID& uuid, const uintptr_t& data) override {
 			switch (uuid)
 			{
-			default: break;
+			default: return false;
 			case PrivateData::UUID::NEO_CORE_VIEW_CONTEXT: viewCtx = std::bit_cast<ViewContext*, uintptr_t>(data); break;
 			}
+
+			return true;
 		}
 
-		virtual void getPrivateData(const PrivateData::UUID& uuid, uintptr_t& data) const override {
+		virtual bool getPrivateData(const PrivateData::UUID& uuid, uintptr_t& data) const override {
 			switch (uuid)
 			{
-			default: break;
+			default: return false;
 
 			case PrivateData::UUID::NEO_CORE_VIEW_CONTEXT: data = std::bit_cast<uintptr_t, ViewContext*>(viewCtx); break;
 			}
+			return true;
 		}
 
 		void processEvent(UINT nMsg, WPARAM wParam, LPARAM lParam) {
