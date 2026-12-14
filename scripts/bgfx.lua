@@ -4,20 +4,20 @@ project "bgfx"
 	language "C++"
 
 	includedirs {
-		"lib/bgfx/3rdparty",
-		"lib/bgfx/include"
+		"../lib/bgfx/3rdparty",
+		"../lib/bgfx/include"
 	}
 
 	configuration { "linux-*" }
 		includedirs {
-			"lib/bgfx/3rdparty/directx-headers/include/directx",
-			"lib/bgfx/3rdparty/directx-headers/include",
-			"lib/bgfx/3rdparty/directx-headers/include/wsl/stubs"
+			"../lib/bgfx/3rdparty/directx-headers/include/directx",
+			"../lib/bgfx/3rdparty/directx-headers/include",
+			"../lib/bgfx/3rdparty/directx-headers/include/wsl/stubs"
 		}
 
 	configuration { "vs* or mingw*", "not durango" }
 		includedirs {
-			"lib/bgfx/3rdparty/directx-headers/include/directx",
+			"../lib/bgfx/3rdparty/directx-headers/include/directx",
 		}
 
 	configuration { "android*" }
@@ -57,30 +57,30 @@ project "bgfx"
 	configuration { "not NX32", "not NX64" }
 		includedirs {
 			-- NX has EGL headers modified...
-			"lib/bgfx/3rdparty/khronos",
+			"../lib/bgfx/3rdparty/khronos",
 		}
 
 	configuration {}
 
 	includedirs {
-		"lib/bgfx/include",
-		"lib/bimg/include",
-		"lib/bx/include"
+		"../lib/bgfx/include",
+		"../lib/bimg/include",
+		"../lib/bx/include"
 	}
 
 	files {
-		"lib/bgfx/include/**.h",
-		"lib/bgfx/src/**.cpp",
-		"lib/bgfx/src/**.h",
-		"lib/bgfx/scripts/**.natvis"
+		"../lib/bgfx/include/**.h",
+		"../lib/bgfx/src/**.cpp",
+		"../lib/bgfx/src/**.h",
+		"../lib/bgfx/scripts/**.natvis"
 	}
 
 	removefiles {
-		"lib/bgfx/src/**.bin.h"
+		"../lib/bgfx/src/**.bin.h"
 	}
 
 	excludes {
-		"lib/bgfx/src/amalgamated.**",
+		"../lib/bgfx/src/amalgamated.**",
 	}
 
 	configuration { "vs*" }
@@ -90,16 +90,16 @@ project "bgfx"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64/bgfx"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64/bgfx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64/bgfx"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64/bgfx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration {}

@@ -1,11 +1,11 @@
 group "tools/shaderc"
 
-local GLSLANG        = "lib/bgfx/3rdparty/glslang"
-local SPIRV_CROSS    = "lib/bgfx/3rdparty/spirv-cross"
-local SPIRV_HEADERS  = "lib/bgfx/3rdparty/spirv-headers"
-local SPIRV_TOOLS    = "lib/bgfx/3rdparty/spirv-tools"
-local TINT           = "lib/bgfx/3rdparty/dawn"
-local D3D4LINUX      = "lib/bgfx/3rdparty/d3d4linux"
+local GLSLANG        = "../lib/bgfx/3rdparty/glslang"
+local SPIRV_CROSS    = "../lib/bgfx/3rdparty/spirv-cross"
+local SPIRV_HEADERS  = "../lib/bgfx/3rdparty/spirv-headers"
+local SPIRV_TOOLS    = "../lib/bgfx/3rdparty/spirv-tools"
+local TINT           = "../lib/bgfx/3rdparty/dawn"
+local D3D4LINUX      = "../lib/bgfx/3rdparty/d3d4linux"
 
 project "tint-core"
 	kind "StaticLib"
@@ -75,16 +75,16 @@ project "tint-core"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 
@@ -148,16 +148,16 @@ project "tint-lang"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 project "tint-api"
@@ -217,16 +217,16 @@ project "tint-api"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 project "spirv-opt"
@@ -341,16 +341,16 @@ project "spirv-opt"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 project "spirv-cross"
@@ -422,16 +422,16 @@ project "spirv-cross"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 project "glslang"
@@ -538,16 +538,16 @@ project "glslang"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
 
 project "shaderc"
@@ -556,17 +556,17 @@ project "shaderc"
 	language "C++"
 
 	includedirs {
-		"lib/bimg/include",
-		"lib/bgfx/include",
+		"../lib/bimg/include",
+		"../lib/bgfx/include",
 
-		"lib/bgfx/3rdparty/directx-headers/include/directx",
+		"../lib/bgfx/3rdparty/directx-headers/include/directx",
 
-		"lib/bx/3rdparty",
-		"lib/bx/include",
+		"../lib/bx/3rdparty",
+		"../lib/bx/include",
 
-		"lib/bgfx/3rdparty/glslang/glslang/Public",
-		"lib/bgfx/3rdparty/glslang/glslang/Include",
-		"lib/bgfx/3rdparty/glslang",
+		"../lib/bgfx/3rdparty/glslang/glslang/Public",
+		"../lib/bgfx/3rdparty/glslang/glslang/Include",
+		"../lib/bgfx/3rdparty/glslang",
 
 		SPIRV_CROSS,
 
@@ -587,10 +587,10 @@ project "shaderc"
 	}
 
 	files {
-		"lib/bgfx/tools/shaderc/**.cpp",
-		"lib/bgfx/tools/shaderc/**.h",
-		"lib/bgfx/src/vertexlayout.**",
-		"lib/bgfx/src/shader**"
+		"../lib/bgfx/tools/shaderc/**.cpp",
+		"../lib/bgfx/tools/shaderc/**.h",
+		"../lib/bgfx/src/vertexlayout.**",
+		"../lib/bgfx/src/shader**"
 	}
 
 	configuration { "mingw-*" }
@@ -616,8 +616,8 @@ project "shaderc"
 	configuration { "linux* or osx*" }
 		includedirs {
 			path.join(D3D4LINUX, "include"),
-			"lib/bgfx/3rdparty/directx-headers/include",
-			"lib/bgfx/3rdparty/directx-headers/include/wsl/stubs"
+			"../lib/bgfx/3rdparty/directx-headers/include",
+			"../lib/bgfx/3rdparty/directx-headers/include/wsl/stubs"
 		}
 
 	configuration { "vs*" }
@@ -627,18 +627,18 @@ project "shaderc"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Debug/x64/" }
+		libdirs { "../bin/Debug/x64/" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Release/x64/" }
+		libdirs { "../bin/Release/x64/" }
 
 group "tools"

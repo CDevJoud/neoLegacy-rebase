@@ -3,19 +3,19 @@ project "bx"
 	language "C++"
 
 	includedirs {
-		"lib/bx/include",
-		"lib/bx/3rdparty"
+		"../lib/bx/include",
+		"../lib/bx/3rdparty"
 	}
 
 	excludes {
-		"lib/bx/src/amalgamated.**",
+		"../lib/bx/src/amalgamated.**",
 	}
 
 	files {
-		"lib/bx/include/**.h",
-		"lib/bx/include/**.inl",
-		"lib/bx/src/**.cpp",
-		"lib/bx/scripts/**.natvis"
+		"../lib/bx/include/**.h",
+		"../lib/bx/include/**.inl",
+		"../lib/bx/src/**.cpp",
+		"../lib/bx/scripts/**.natvis"
 	}
 
 	configuration { "osx* or ios*" }
@@ -32,7 +32,7 @@ project "bx"
 
 	configuration { "vs*" }
 		buildoptions { "/Zc:__cplusplus", "/Zc:preprocessor" }
-		includedirs {"lib/bx/include/compat/msvc/"}
+		includedirs {"../lib/bx/include/compat/msvc/"}
 
 	configuration { "linux-*" }
 		buildoptions {
@@ -45,16 +45,16 @@ project "bx"
 		defines {
 			"BX_CONFIG_DEBUG=1",
 		}
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64/bx"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64/bx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration { "Release" }
 		defines {
 			"BX_CONFIG_DEBUG=0",
 		}
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64/bx"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64/bx"
 		flags { "Cpp20", "Symbols" }
 
 	configuration {}

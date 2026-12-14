@@ -13,11 +13,11 @@ project "bin2c"
 	}
 
 	includedirs {
-		"lib/bx/include/"
+		"../lib/bx/include/"
 	}
 
 	files {
-		"lib/bx/tools/bin2c/bin2c.cpp"
+		"../lib/bx/tools/bin2c/bin2c.cpp"
 	}
 
 	configuration { "mingw-*" }
@@ -39,17 +39,17 @@ project "bin2c"
 		buildoptions { "/Zc:__cplusplus", "/Zc:preprocessor" }
 
 	configuration "Debug"
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Debug/x64/" }
+		libdirs { "../bin/Debug/x64/" }
 		defines { "BX_CONFIG_DEBUG=1" }
 
 	configuration "Release"
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Release/x64/" }
+		libdirs { "../bin/Release/x64/" }
 		defines { "BX_CONFIG_DEBUG=0" }
 
 	configuration {}

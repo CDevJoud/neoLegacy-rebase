@@ -10,13 +10,13 @@ project "meta"
 	}
 
 	includedirs {
-		"lib/bimg/include",
-		"lib/bx/include"
+		"../lib/bimg/include",
+		"../lib/bx/include"
 	}
 
 	files {
-		"lib/bimg/tools/meta/**.cpp",
-		"lib/bimg/tools/meta/**.h"
+		"../lib/bimg/tools/meta/**.cpp",
+		"../lib/bimg/tools/meta/**.h"
 	}
 
 	links {
@@ -32,16 +32,16 @@ project "meta"
 		}
 
 	configuration "Debug"
-		targetdir "bin/Debug/x64"
-		objdir "build/obj/Debug/x64"
+		targetdir "../bin/Debug/x64"
+		objdir "../build/obj/Debug/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Debug/x64/" }
+		libdirs { "../bin/Debug/x64/" }
 		defines { "BX_CONFIG_DEBUG=1" }
 
 	configuration "Release"
-		targetdir "bin/Release/x64"
-		objdir "build/obj/Release/x64"
+		targetdir "../bin/Release/x64"
+		objdir "../build/obj/Release/x64"
 		flags { "Cpp20", "Symbols" }
-		libdirs { "bin/Release/x64/" }
+		libdirs { "../bin/Release/x64/" }
 		defines { "BX_CONFIG_DEBUG=0" }
 
