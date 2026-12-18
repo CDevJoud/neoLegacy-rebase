@@ -107,6 +107,8 @@ namespace neo::core::priv_backend {
 				nullptr, nullptr, GetModuleHandleW(nullptr), this
 			);
 
+			bIsOpen = (hWnd != nullptr);
+
 			if (hWnd != NULL) {
 
 				qc.qBus.post(event::window::Create(this));
