@@ -22,7 +22,7 @@ public:
 			uint8_t major, minor, patch;
 		};
 
-		uint32_t quad;
+		uint32_t quad = 0;
 	};
 
 	struct Config {
@@ -320,6 +320,73 @@ bool ShaderResourcePacker::build(const std::string& json, std::vector<uint8_t>& 
 	fPath.join("ShaderResourcePacker");
 
 	size_t contentHeaderSize = 0;
+
+	class MemoryWriter {
+	public:
+		MemoryWriter(std::vector<uint8_t>& bytes) : bytes(bytes) {
+
+		}
+
+		void byte(uint8_t byte) {
+			this->bytes.push_back(byte);
+		}
+
+		void word(uint16_t word) {
+			union {
+				uint16_t value;
+				struct {
+					uint8_t low;
+					uint8_t high;
+				};
+			}data{};
+
+			data.value = word;
+
+			this->byte(data.low);
+			this->byte(data.high);
+		}
+
+		void dword(uint32_t dword) {
+			union {
+				uint32_t value;
+				struct {
+					uint16_t low, high;
+				};
+			}data{};
+
+			data.value = dword;
+
+			this->word(data.low);
+			this->word(data.high);
+		}
+
+		void qword(uint64_t qword) {
+			union {
+				uint64_t value;
+				struct {
+					uint32_t low, high;
+				};
+			}data{};
+			data.value = qword;
+			this->dword(data.low);
+			this->dword(data.high);
+		}
+	private:
+		std::vector<uint8_t>& bytes;
+	};
+
+	MemoryWriter mw(bytes);
+
+	// Magic number value in text .SRP
+	uint32_t signature = 0x5052532e;
+
+	mw.dword(signature);
+
+	Version version = Version::makeVersion(1, 0, 0);
+
+	mw.dword(version.quad);
+
+	mw.qword(0);
 
 	const auto& readObj = [&fPath, &contentHeaderSize](const std::pair<const std::string, ShaderTarget>& target, const std::string& a1, const std::string& a2) {
 		std::string cso_vs_name = fPath.getPath().getPtr() + std::string("/") + target.first + ".vs." + a1 + "_" + a2 + ".cso";

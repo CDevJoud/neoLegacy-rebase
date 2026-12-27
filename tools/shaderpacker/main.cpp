@@ -145,6 +145,24 @@ auto main(int32_t argc, char** argv) -> int32_t {
 			bx::printf("%s\n", msg.c_str());
 			return bx::kExitFailure;
 		}
+
+		if (bytes.empty()) {
+			return bx::kExitFailure;
+		}
+
+		bx::FileWriter fWriter;
+		std::string outPath = fPath.getPath().getPtr();
+		outPath += fPath.getBaseName().getPtr();
+		outPath += ".srp";
+		fWriter.open(outPath.c_str(), false, &err);
+
+		if (!err.isOk()) {
+			return bx::kExitFailure;
+		}
+
+		fWriter.write(bytes.data(), bytes.size(), &err);
+		
+		fWriter.close();
 	}
 	
 	const char* unknown = cmdLine.findUnknownOption();
